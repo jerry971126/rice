@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一個 LIFF</title>
+    <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        img { border-radius: 50%; width: 100px; height: 100px; }
+    </style>
+</head>
+<body>
+
+    <h1>哈囉，LIFF 測試成功！</h1>
+    
+    <img id="pictureUrl" src="" style="display:none;">
+    <h2 id="displayName">正在讀取資料...</h2>
+    <p id="userId"></p>
+
+    <script>
+        // 2. 準備啟動 LIFF
+        async function main() {
+            try {
+                // 將下方的字串替換成你剛剛在後台取得的 LIFF ID
+                await liff.init({ liffId: "2010178610-dJ4G4mwh" });
+
+                // 3. 檢查使用者登入了沒
+                if (liff.isLoggedIn()) {
+                    // 取得使用者的 LINE 檔案（暱稱、大頭貼、專屬 ID）
+                    const profile = await liff.getProfile();
+                    
+                    // 把資料顯示在網頁上
+                    document.getElementById("displayName").innerText = "你好，" + profile.displayName;
+                    document.getElementById("userId").innerText = "你的專屬 ID 是: " + profile.userId;
+                    
+                    if (profile.pictureUrl) {
+                        document.getElementById("pictureUrl").src = profile.pictureUrl;
+                        document.getElementById("pictureUrl").style.display = "inline";
+                    }
+                } else {
+                    // 如果沒登入，強制跳轉到登入畫面
+                    liff.login();
+                }
+            } catch (error) {
+                console.error("LIFF 初始化失敗", error);
+                document.getElementById("displayName").innerText = "發生錯誤，請確認 LIFF ID 是否正確";
+            }
+        }
+
+        // 執行主程式
+        main();
+    </script>
+</body>
+</html>
